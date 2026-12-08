@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Design tokens. The terminal palette in src/lib/terminalTheme.ts mirrors these values. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0b0e14;      /* App and terminal background */
+  --color-surface: #10141b;     /* Bars and cards */
+  --color-raised: #171c25;      /* Hover, popovers */
+  --color-overlay: #1e2530;     /* Pressed / selected controls */
+  --color-line: #222a35;        /* Hairline borders */
+  --color-line-strong: #2f3846; /* Input borders */
+  --color-fg: #e6e9ef;
+  --color-muted: #8f98a8;
+  --color-subtle: #5f6878;
+
+  --color-accent: #10b981;
+  --color-accent-hover: #34d399;
+  --color-accent-fg: #03241a;
+  --color-accent-soft: rgb(16 185 129 / 0.14);
+
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f43f5e;
+  --color-danger-hover: #fb7185;
+  --color-danger-soft: rgb(244 63 94 / 0.12);
+}
+
+@layer base {
+  html, body, #root { @apply h-full; }
+  html { color-scheme: dark; }
+  body { @apply bg-canvas font-sans text-fg antialiased; font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: rgb(16 185 129 / 0.3); }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  input:focus-visible { @apply outline-none; }
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes slide-down { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes bell-flash { from { opacity: 1; } to { opacity: 0; } }
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility field {
+  @apply block h-10 w-full rounded-lg border border-line-strong bg-canvas px-3 text-sm text-fg placeholder:text-subtle
+    transition-colors hover:border-subtle focus-visible:border-accent focus-visible:ring-3 focus-visible:ring-accent/25
+    disabled:opacity-60;
+}

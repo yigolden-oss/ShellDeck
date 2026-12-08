@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><InvariantGlobalization>false</InvariantGlobalization></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3" />
+
+    <ProjectReference Include="../../source/ShellDeck/ShellDeck.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Vendored/UnicodeData/16.0.0/GraphemeBreakTest.txt" LogicalName="Devolutions.Terminal.Core.Tests.UnicodeData._16._0._0.GraphemeBreakTest.txt" />
+  </ItemGroup>
+  <Target Name="VerifyLinuxPtyAbi" BeforeTargets="Build" Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Exec Command="cc -Wall -Wextra -Werror &quot;$(MSBuildProjectDirectory)/Native/abi.c&quot; -o &quot;$(IntermediateOutputPath)pty-abi-check&quot;" />
+    <Exec Command="&quot;$(IntermediateOutputPath)pty-abi-check&quot;" />
+  </Target>
+</Project>

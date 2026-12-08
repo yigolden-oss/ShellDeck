@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/vendor/">
+    <Project Path="vendor/Devolutions.Terminal.Core/Devolutions.Terminal.Core.csproj" />
+  </Folder>
+  <Folder Name="/source/">
+    <Project Path="source/ShellDeck/ShellDeck.csproj" />
+    <Project Path="source/ShellDeck.Client/ShellDeck.Client.esproj" />
+    <Project Path="source/ShellDeck.AppHost/ShellDeck.AppHost.csproj" />
+    <Project Path="source/ShellDeck.ServiceDefaults/ShellDeck.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShellDeck.UnitTests/ShellDeck.UnitTests.csproj" />
+    <Project Path="tests/ShellDeck.IntegrationTests/ShellDeck.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

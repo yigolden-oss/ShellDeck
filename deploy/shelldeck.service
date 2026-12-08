@@ -1,0 +1,22 @@
+[Unit]
+Description=ShellDeck browser terminal
+After=network.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=shelldeck
+Group=shelldeck
+WorkingDirectory=/var/lib/shelldeck
+EnvironmentFile=/etc/shelldeck/environment
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5128
+ExecStart=/opt/shelldeck/ShellDeck --contentRoot /opt/shelldeck
+KillMode=control-group
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

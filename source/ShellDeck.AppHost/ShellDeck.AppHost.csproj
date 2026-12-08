@@ -1,0 +1,11 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
+    <UserSecretsId>ShellDeck-AppHost-e4c19e42-cc28-48d0-adb2-3b68db976170</UserSecretsId>
+    <AspireUseCliBundle>false</AspireUseCliBundle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ShellDeck/ShellDeck.csproj" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.6.5" />
+  </ItemGroup>
+</Project>

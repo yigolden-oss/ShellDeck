@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7204101">
+  <PropertyGroup>
+    <StartupCommand>npm run dev</StartupCommand>
+    <JavaScriptTestRoot>src\</JavaScriptTestRoot>
+    <JavaScriptTestFramework>Vitest</JavaScriptTestFramework>
+    <!-- Allows the build (or compile) script located on package.json to run on Build -->
+    <ShouldRunBuildScript>true</ShouldRunBuildScript>
+    <!-- Folder where production build objects will be placed -->
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+    <!-- .esproj is not a NuGet/PackageReference project; opt out of restore so
+         `dotnet restore` on the solution succeeds on the CLI. See
+         https://github.com/NuGet/Home/issues/12817#issuecomment-2675437253 -->
+    <RestoreProjectStyle>None</RestoreProjectStyle>
+  </PropertyGroup>
+</Project>

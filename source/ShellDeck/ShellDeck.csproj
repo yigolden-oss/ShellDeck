@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UserSecretsId>ShellDeck-31f92b30-3904-44bf-8ec7-8dd611dfd8be</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Pty/Integration/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../ShellDeck.Client/ShellDeck.Client.esproj" Condition="'$(BuildClientProject)' != 'false'">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="../../vendor/Devolutions.Terminal.Core/Devolutions.Terminal.Core.csproj"  GlobalPropertiesToRemove="BuildClientProject" />
+    <ProjectReference Include="../ShellDeck.ServiceDefaults/ShellDeck.ServiceDefaults.csproj"  GlobalPropertiesToRemove="BuildClientProject" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../vendor/Devolutions.Terminal.Core/LICENSE" Link="licenses/Devolutions.Terminal.Core.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vite emits content-hashed client assets (assets/name-HASH.ext). Teaching the static-assets
+         SDK to recognize the hash lets MapStaticAssets mark them immutable instead of no-cache. -->
+    <StaticWebAssetFingerprintInferenceExpression Include="ViteHashedAsset"
+      Pattern="^assets/(?:.+)-(?&lt;fingerprint&gt;[A-Za-z0-9_-]{8})\.[^./]+$" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ShellDeck.UnitTests" />
+    <InternalsVisibleTo Include="ShellDeck.IntegrationTests" />
+  </ItemGroup>
+</Project>
