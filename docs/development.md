@@ -4,7 +4,7 @@
 
 The [snapshot slice](terminal-snapshot-slice.md) extends the multiple-terminal workspace with server-owned managed terminal emulation and WebSocket v3. **Refresh, logout, login expiry, and lost connections leave the shell running. End terminates it and its ordinary jobs.** Page load restores all existing shells as named tabs; transient network failures reconnect automatically with backoff. Signing in again restores supported screen state and recent history. Backend restart still ends all sessions.
 
-Use the .NET 11 SDK `11.0.100` (pinned in `global.json` with roll-forward disabled), Node.js 24 and npm. NativeAOT on Linux additionally requires clang and zlib development packages. PTY tests require a C compiler and glibc development headers for the native ABI conformance probe. The validated runtime target is Ubuntu 24.04 Linux x64/glibc with Bash and C.UTF-8; musl and ARM64 are not supported. Use Caddy with its local CA trusted by your browser for local HTTPS. Keep Secure cookies enabled for normal development through the HTTPS proxy.
+Use the .NET 11 SDK `11.0.100` (pinned in `global.json` with roll-forward disabled), the [Aspire CLI](https://get.aspire.dev) 17 (`aspire` on `PATH`), Node.js 24 and npm. NativeAOT on Linux additionally requires clang and zlib development packages. PTY tests require a C compiler and glibc development headers for the native ABI conformance probe. The validated runtime target is Ubuntu 24.04 Linux x64/glibc with Bash and C.UTF-8; musl and ARM64 are not supported. Use Caddy with its local CA trusted by your browser for local HTTPS. Keep Secure cookies enabled for normal development through the HTTPS proxy.
 
 | Project | Responsibility |
 |---|---|
@@ -73,7 +73,7 @@ caddy run --config deploy/Caddyfile.dev
 
 Trust Caddy's local CA and open `https://localhost:8443`. The proxy fronts Vite at 127.0.0.1:5173; Vite forwards /api to the backend at 127.0.0.1:5128, using plain HTTP on the private backend hop. The client uses same-origin fetch and browser-managed cookies. The default AllowedHosts permits localhost and 127.0.0.1 only.
 
-Alternatively, run `dotnet run --project source/ShellDeck.AppHost` for Aspire-managed host/client processes and keep the same Caddy proxy. The client gets its backend URL from Aspire service discovery. Aspire's dashboard URL is separate from the secure application URL. Do not use the HTTP Vite URL to test login.
+Alternatively, run `aspire run --apphost source/ShellDeck.AppHost` for Aspire-managed host/client processes and keep the same Caddy proxy. The client gets its backend URL from Aspire service discovery. Aspire's dashboard URL is separate from the secure application URL. Do not use the HTTP Vite URL to test login.
 
 ## Validate
 

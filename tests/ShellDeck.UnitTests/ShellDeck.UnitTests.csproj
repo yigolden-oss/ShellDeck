@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><InvariantGlobalization>false</InvariantGlobalization></PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3" />
+    <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4" />
 
     <ProjectReference Include="../../source/ShellDeck/ShellDeck.csproj" />
     <Using Include="Xunit" />
